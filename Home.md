@@ -13,9 +13,11 @@ Data flow:
   
 Overview of MIDI controller (STM32 + keyboard):  
 ![Overview](http://s.pictub.club/2016/11/18/Kopa1.png)  
+MIDI controller used one STM32F103 MCU as controller, one HC-05 bluetooth(BT) module and one keyboard which communicate MCU via SPI. MCU will monitoring keyboard to see if there is any key pressed. If yes, read the pressed key number via SPI and send the key number to MIDI daemon via BT. In future other device can be also used as input, like potentiometer, mic， Vibration Sensor or any other sensors. We can even analyze input voice's frequency and change i to another tone. For now the keyboard is not stable, 0x00 may be red randomly after any key was pressed.    
   
 Orange Pi running MIDI daemon and MIDI web:      
 ![daemon](http://s.pictub.club/2016/11/18/Kp7pW.png)   
+The daemon application is quite simple, just receive data from BT or Unix Domain socket and transfer them to Synthesizer's port which was specified as input argument. The Synthesizer can be FluidSynth or TiMidity and the sound font is soundfont-fluid ([soundfont](https://www.archlinux.org/packages/?name=soundfont-fluid)). For now the problem of MIDI daemon is latency.  
   
 Web page used to modify some parameter which is not easy to change using MIDI controller:  
 ![MIDI web](http://s.pictub.club/2016/11/18/KpdS8.png)  
