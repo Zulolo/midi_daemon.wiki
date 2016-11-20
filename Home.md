@@ -23,7 +23,7 @@ The daemon application is quite simple, just receive data from BT or Unix Domain
 Web page used to modify some parameter which is not easy to change using MIDI controller. Web application's back end is PHP and Unix socket is used to transmit data to MIDI daemon application.  
 ![MIDI web](http://s.pictub.club/2016/11/18/KpdS8.png)  
 
-To use MIDI and sequencers, your kernel must be compiled with related compatibility. Just enable all MIDI related items, only a little more space will be needed.
+To use MIDI and sequencers, your kernel must be compiled with related compatibility. Just enable all MIDI related items, and also items contain "seq" key word. 
 Download FluidR3_GM.SF2 from the address above (you may need unpack) and place it in your file system.
 You need to run the Bluetooth daemon in 'compatibility' mode. Edit /etc/systemd/system/dbus-org.bluez.service and add '-C' after 'bluetoothd'. 
 Add the below command in your start up auto run script.
