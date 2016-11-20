@@ -25,8 +25,8 @@ Web page used to modify some parameter which is not easy to change using MIDI co
 
 To use MIDI and sequencers, your kernel must be compiled with related compatibility. Just enable all MIDI related items, and also items contain "seq" key word. 
 Download FluidR3_GM.SF2 from the address above (you may need unpack) and place it in your file system.
-You need to run the Bluetooth daemon in 'compatibility' mode. Edit /etc/systemd/system/dbus-org.bluez.service and add '-C' after 'bluetoothd'. 
-Add the below command in your start up auto run script.
+You need to run the Bluetooth daemon in 'compatibility' mode. Edit /etc/systemd/system/dbus-org.bluez.service and add '-C' after 'bluetoothd'. (You need to install bluez first.)   
+Add the below command in your start up auto run script.  
 sudo fluidsynth -a alsa -m alsa_seq -r 48000 -is /usr/share/soundfonts/FluidR3_GM.SF2 &    
 sudo sdptool add SP   
 sudo python3 /home/pi/blueagent5.py -p 1234 &  
