@@ -6,7 +6,9 @@ https://www.youtube.com/watch?v=D59OYzyZ_ic
 or if you are in China
 http://v.youku.com/v_show/id_XMTgzNzU4MDY4NA==.html?spm=a2hzp.8244740.userfeed.5!3~5~5~5!2~A  
 http://v.youku.com/v_show/id_XMTgzNzU4Mzg5Mg==.html?spm=a2hzp.8244740.userfeed.5!2~5~5~5!2~A  
- 
+  
+This project's purpose is to build one open platform which can change everything into an instrument and play (also record maybe) wherever you want with very low cost.
+
 Midi box contains two hardware, three SW.  
 HW:  
 1. MIDI Daemon board: It is one Orange pi with one USB CSR bluetooth dongle. Raspberry pi 3 is also OK.   
