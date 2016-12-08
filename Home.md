@@ -37,9 +37,9 @@ To use MIDI and sequencers, your kernel must be compiled with related compatibil
 2. Install jackd2 by apt-get. But two things are still needed to be done to successfully run jackd:  
     a. Add value in DBUS_SESSION_BUS_ADDRESS environment variable. This will be done in startup script.  
     b. Add permission in /etc/dbus-1/system.conf: (Audio2 is the USB DAC, if you are using other sound card, change the number)   
-        <policy user="pi">  
-            <allow own="org.freedesktop.ReserveDevice1.Audio2"/>  
-        </policy>   
+        \<policy user="pi">  
+            \<allow own="org.freedesktop.ReserveDevice1.Audio2"/>  
+        \</policy>   
 3. Install fluidsynth by apt-get  
 4. You need to run the Bluetooth daemon in 'compatibility' mode. Edit /etc/systemd/system/dbus-org.bluez.service and add '-C' after 'bluetoothd'. (You need to install bluez first.)   
 5. Add the below command in your startup script.  
