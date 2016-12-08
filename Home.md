@@ -32,11 +32,22 @@ The daemon application is quite simple, just receive data from BT or Unix Domain
 Web page used to modify some parameter which is not easy to change using MIDI controller. Web application's back end is PHP and Unix socket is used to transmit data to MIDI daemon application.  
 ![MIDI web](http://s.pictub.club/2016/11/18/KpdS8.png)  
 
-To use MIDI and sequencers, your kernel must be compiled with related compatibility. Just enable all MIDI related items, and also items contain "seq" key word. 
-Download FluidR3_GM.SF2 from the address above (you may need unpack) and place it in your file system.
-You need to run the Bluetooth daemon in 'compatibility' mode. Edit /etc/systemd/system/dbus-org.bluez.service and add '-C' after 'bluetoothd'. (You need to install bluez first.)   
-Add the below command in your start up auto run script.  
-sudo fluidsynth -a alsa -m alsa_seq -r 48000 -is /usr/share/soundfonts/FluidR3_GM.SF2 &    
+To use MIDI and sequencers, your kernel must be compiled with related compatibility. Just enable all MIDI related items, and also items contain "seq" key word.  
+1. Download FluidR3_GM.SF2 from the address above (you may need unpack) and place it in your file system.  
+2. Install jackd2 by apt-get. But two things are still needed to be done to successfully run jackd:  
+    a. Add value in DBUS_SESSION_BUS_ADDRESS environment variable. This will be done in startup script.  
+    b. Add permission in /etc/dbus-1/system.conf: (Audio2 is the USB DAC, if you are using other sound card, change the number)   
+        <policy user="pi">  
+            <allow own="org.freedesktop.ReserveDevice1.Audio2"/>  
+        </policy>   
+3. Install fluidsynth by apt-get  
+4. You need to run the Bluetooth daemon in 'compatibility' mode. Edit /etc/systemd/system/dbus-org.bluez.service and add '-C' after 'bluetoothd'. (You need to install bluez first.)   
+5. Add the below command in your start up auto run script.  
+# For seq  
+export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket
+jackd -d alsa --device hw:2 --rate 44100 --period 128 &
+fluidsynth --server --audio-driver=jack --connect-jack-outputs /usr/share/soundfonts/FluidR3_GM.SF2 &
+# For bluetooth     
 sudo sdptool add SP   
 sudo python3 /home/pi/blueagent5.py -p 1234 &  
 (Last one is the script used to accept bluetooth's pairing. You need python to execute it. https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=87138&p=752712#p752712)   
