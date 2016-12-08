@@ -35,7 +35,9 @@ Web page used to modify some parameter which is not easy to change using MIDI co
 To use MIDI and sequencers, your kernel must be compiled with related compatibility. Just enable all MIDI related items, and also items contain "seq" key word.  
 1. Download FluidR3_GM.SF2 from the address above (you may need unpack) and place it in your file system.  
 2. Install jackd2 by apt-get. But two things are still needed to be done to successfully run jackd:  
-    a. Add value in DBUS_SESSION_BUS_ADDRESS environment variable. This will be done in startup script.  
+    a. Add below lines in /etc/profile:  
+        DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket   
+        export DBUS_SESSION_BUS_ADDRESS
     b. Add permission in /etc/dbus-1/system.conf: (Audio2 is the USB DAC, if you are using other sound card, change the number)   
         \<policy user="pi">  
             \<allow own="org.freedesktop.ReserveDevice1.Audio2"/>  
@@ -44,7 +46,6 @@ To use MIDI and sequencers, your kernel must be compiled with related compatibil
 4. You need to run the Bluetooth daemon in 'compatibility' mode. Edit /etc/systemd/system/dbus-org.bluez.service and add '-C' after 'bluetoothd'. (You need to install bluez first.)   
 5. Add the below command in your startup script.  
 \# For seq   
-export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket  
 jackd -d alsa --device hw:2 --rate 44100 --period 128 &  
 fluidsynth --server --audio-driver=jack --connect-jack-outputs /usr/share/soundfonts/FluidR3_GM.SF2 &  
 \# For bluetooth  
