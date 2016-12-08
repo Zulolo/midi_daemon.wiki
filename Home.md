@@ -46,7 +46,7 @@ To use MIDI and sequencers, your kernel must be compiled with related compatibil
 \# For seq  
 export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket
 jackd -d alsa --device hw:2 --rate 44100 --period 128 &
-fluidsynth --server --audio-driver=jack --connect-jack-outputs /usr/share/soundfonts/FluidR3_GM.SF2 &
+fluidsynth --server --audio-driver=jack --connect-jack-outputs /usr/share/soundfonts/FluidR3_GM.SF2 &  
 \# For bluetooth     
 sudo sdptool add SP   
 sudo python3 /home/pi/blueagent5.py -p 1234 &  
