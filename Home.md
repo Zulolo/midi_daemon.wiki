@@ -46,8 +46,9 @@ To use MIDI and sequencers, your kernel must be compiled with related compatibil
 4. You need to run the Bluetooth daemon in 'compatibility' mode. Edit /etc/systemd/system/dbus-org.bluez.service and add '-C' after 'bluetoothd'. (You need to install bluez first.)   
 5. Add the below command in your startup script.  
 \# For seq   
-jackd -d alsa --device hw:2 --rate 44100 --period 128 &  \# need to use pi to run this command because during installation pi was used in the configuration  
-fluidsynth --server --audio-driver=jack --connect-jack-outputs /usr/share/soundfonts/FluidR3_GM.SF2 &  
+su -l pi -c "jackd -d alsa --device hw:2 --rate 44100 --period 128 &"  \# need to use pi to run this command because during installation pi was used in the configuration  
+su -l pi -c "fluidsynth --audio-driver=jack --connect-jack-outputs -is /usr/share/soundfonts/FluidR3_GM.SF2 &"    
+  
 \# For bluetooth  
 sudo sdptool add SP  
 sudo python3 /home/pi/blueagent5.py -p 1234 &  
