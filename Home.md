@@ -21,6 +21,10 @@ SW:
 Data flow:  
 ![Data flow](http://s.pictub.club/2016/11/18/KpZFn.png)
   
+Fruitware  
+Any fruit, I used banana because it is the most cheapest fruit I can easily get from downstairs.  
+![Fruit as input](http://s.pictub.club/2016/12/17/sakqjG.jpg)  
+  
 Overview of MIDI controller (STM32 + keyboard):  
 ![Overview](http://s.pictub.club/2016/11/18/Kopa1.png)  
 MIDI controller used one STM32F103 MCU as controller, one HC-05 bluetooth(BT) module and one keyboard which communicate MCU via SPI. MCU will monitoring keyboard to see if there is any key pressed. If yes, read the pressed key number via SPI and send the key number to MIDI daemon via BT. In future other device can be also used as input, like potentiometer, mic， Vibration Sensor or any other sensors. We can even analyze input voice's frequency and change i to another tone. For now the keyboard is not stable, 0x00 may be red randomly after any key was pressed.    
