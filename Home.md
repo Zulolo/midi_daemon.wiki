@@ -1,6 +1,7 @@
 Welcome to the midi_daemon wiki!   
 I want to explain how this project (midi box) works. 
 But first you can have a look at how the project looks like:
+https://youtu.be/i2GY16azPKQ  
 https://www.youtube.com/watch?v=9GM8CaPYFEA  
 https://www.youtube.com/watch?v=D59OYzyZ_ic  
 or if you are in China
@@ -22,7 +23,7 @@ Data flow:
 ![Data flow](http://s.pictub.club/2016/11/18/KpZFn.png)
   
 Fruitware  
-Any fruit, I used banana because it is the most cheapest fruit I can easily get from downstairs.  
+Any fruit, I used banana because it is the most cheapest fruit I can easily get from downstairs. It is just ADC.  
 ![Fruit as input](http://s.pictub.club/2016/12/17/sakqjG.jpg)  
   
 Overview of MIDI controller (STM32 + keyboard):  
