@@ -1,10 +1,11 @@
 Welcome to the midi_daemon wiki!   
 I want to explain how this project (midi box) works. 
-But first you can have a look at how the project looks like:
+But first you can have a look at how the project looks like:  
 https://youtu.be/i2GY16azPKQ  
 https://www.youtube.com/watch?v=9GM8CaPYFEA  
 https://www.youtube.com/watch?v=D59OYzyZ_ic  
-or if you are in China
+or if you are in China  
+http://v.youku.com/v_show/id_XMTg2OTQ2MTM3Mg==.html?spm=a2hzp.8244740.userfeed.5!2~5~5~5!3~5~A
 http://v.youku.com/v_show/id_XMTgzNzU4MDY4NA==.html?spm=a2hzp.8244740.userfeed.5!3~5~5~5!2~A  
 http://v.youku.com/v_show/id_XMTgzNzU4Mzg5Mg==.html?spm=a2hzp.8244740.userfeed.5!2~5~5~5!2~A  
   
